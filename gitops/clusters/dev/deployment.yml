@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: platform-pulse
+  namespace: platform-pulse
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: platform-pulse
+  template:
+    metadata:
+      labels:
+        app: platform-pulse
+    spec:
+      containers:
+        - name: app
+          image: acrplatformpulsemigs20261101.azurecr.io/platform-pulse@sha256:5fbf285dd0293dcbc2c9d8a7a218d8fd0e2296f521e3e9b58bc01fcb3afcdf50
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
