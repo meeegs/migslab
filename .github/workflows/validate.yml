@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
       - run: terraform fmt -check -recursive
-        working-directory: infra/
+        working-directory: infra/envs/dev/
       - run: terraform init --backend=false
         working-directory: infra/envs/dev/
       - run: terraform validate
