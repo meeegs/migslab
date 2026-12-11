@@ -56,3 +56,21 @@ variable "tags" {
     workload    = "platform-pulse"
   }
 }
+
+variable "max_surge" {
+  description = "Maximum surge for AKS node pool upgrades."
+  type        = string
+  default     = "10%"
+}
+
+variable "drain_timeout_in_minutes" {
+  description = "Drain timeout for AKS node pool upgrades in minutes."
+  type        = number
+  default     = 0
+}
+
+variable "node_soak_duration_in_minutes" {
+  description = "Node soak duration for AKS node pool upgrades in minutes."
+  type        = number
+  default     = 0
+}

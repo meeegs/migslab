@@ -26,6 +26,18 @@ module "kubernetes_cluster" {
   node_vm_size        = var.aks_node_vm_size
   node_count          = var.aks_node_count
   tags                = var.tags
+  max_surge           = var.max_surge
+}
+
+module "flux_gitops" {
+  source = "../../modules/flux-gitops"
+
+  cluster_id     = module.kubernetes_cluster.id
+  name           = "platform-pulse"
+  namespace      = "flux-config"
+  repository_url = "https://github.com/${var.github_repository}.git"
+  branch         = "main"
+  path           = "./gitops/clusters/dev"
 }
 
 # Cluster image-pull identity: kubelet gets AcrPull scoped to this registry only.

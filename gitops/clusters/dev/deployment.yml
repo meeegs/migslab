@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: acrplatformpulsemigs20261101.azurecr.io/platform-pulse@sha256:dbeee72a25a9389d98fa99ba47ed82ef6ade319a
+          image: acrplatformpulsemigs20261101.azurecr.io/platform-pulse@sha256:c8b27ce412af3cf1b903a91ac94aa5c43e50b5b1e2af7b4f3d70867e7cfb50c3
           ports:
             - name: http
               containerPort: 8080

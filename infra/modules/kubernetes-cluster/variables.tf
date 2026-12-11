@@ -65,3 +65,9 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "max_surge" {
+  description = "Maximum surge for node pool upgrades."
+  type        = string
+  default     = "10%"
+}
