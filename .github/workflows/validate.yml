@@ -29,6 +29,6 @@ jobs:
       - run: terraform fmt -check -recursive
         working-directory: infra/
       - run: terraform init --backend=false
-        working-directory: infra/
+        working-directory: infra/envs/dev/
       - run: terraform validate
-        working-directory: infra/
+        working-directory: infra/envs/dev/
